@@ -1,0 +1,32 @@
+# OS
+.DS_Store
+
+# 依存パッケージ
+node_modules/
+
+# ビルド成果物
+dist/
+*.tsbuildinfo
+
+# CDK の合成結果（cdk synth / deploy のたびに作り直される）
+cdk.out/
+
+# 環境変数（ひな形の .env.example だけはコミットする）
+.env
+.env.*
+!.env.example
+
+# ログ
+*.log
+
+# テストのカバレッジ
+coverage/
+
+# エディタ
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code の個人用設定
+.claude/settings.local.json
+CLAUDE.local.md

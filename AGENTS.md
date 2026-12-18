@@ -1,0 +1,85 @@
+# AGENTS.md
+
+本ファイルは AI コーディングアシスタント (Claude Code / Cline / Cursor / Codex CLI / Gemini など) 向けのリポジトリ唯一のコンテキストファイルです。Claude Code は `CLAUDE.md` 経由で本ファイルを読み込みます。
+
+## プロジェクト概要
+
+
+
+## 必須要件
+
+
+
+## 主要コマンド
+
+```bash
+# 開発サーバー起動など
+
+
+
+```
+
+## ディレクトリ構成
+
+<!-- ものりぽ -->
+
+## 技術スタック
+
+
+
+## コーディング規約
+
+- 関数型・宣言型プログラミング優先（クラスは避ける）。ただし CDK の Stack / Construct は、CDK の前提どおりクラスで書く
+- 補助動詞を用いた変数名（例: `isLoading`, `hasError`）
+- コードコメントはすべて日本語
+- 名前付きエクスポートを優先。ただし `vite.config.ts` や `drizzle.config.ts` など、ツールが default export を要求する設定ファイルは default export にする
+- フロントエンドのディレクトリ構成は[bulletproof-react](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md)を参考にする。ただし画面が1つの小さなアプリなので、使わない層まで作らない
+
+## アーキテクチャ
+
+### インフラとか
+
+## テスト
+
+
+
+
+## パッケージ固有のコマンド実行
+
+
+## GitHub Actions のアクション固定（workflow lockfile）
+
+ワークフローが使うアクションは `.github/workflows/actions.lock` でコミットを固定している。`uses:` は SHA ではなく完全なタグ（`actions/checkout@v6.1.0` など）で書き、実行されるコミットは lockfile が決める。
+
+
+
+## デプロイ
+
+- デプロイ先は検証用の AWS アカウント（sandbox）の1環境だけ。本番環境は作らない
+- main ブランチへのマージで、GitHub Actions から自動デプロイする（OIDC で AWS に認証）
+- CDK変更時は指示がない限りデプロイは実行しない
+
+## Gitコミット規約
+
+- コミットメッセージに `Co-Authored-By` を含めない
+- Conventional Commits形式を使用: `type(scope): description`
+
+
+## ドキュメント・ルールの保守
+
+新機能の追加、既存仕様の変更、ライブラリの更新など、プロジェクトの構成や規約に影響する作業を行った場合は、以下のルールファイルを確認し、必要に応じて更新する。
+
+確認対象:
+
+- `AGENTS.md` — リポジトリ共通の AI コンテキスト（本ファイル）。`CLAUDE.md` はポインタのため更新不要
+- `apps/*/CLAUDE.md`・`packages/*/CLAUDE.md` — アプリ・パッケージ固有のルール
+
+更新が必要なケースの例:
+
+- 新しいコマンドやスクリプトの追加・変更
+- 技術スタックの追加・バージョン変更
+- アーキテクチャやディレクトリ構成の変更
+- コーディング規約の新設・改訂
+- テスト戦略やデプロイフローの変更
+
+人間向けのオンボーディング情報 (セットアップ手順、環境変数、トラブルシュート) は `README.md` を第一情報源とする。AGENTS.md からは重複を避け、必要に応じて `README.md` を参照させる。

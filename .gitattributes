@@ -1,0 +1,14 @@
+# テキストファイルは、OS やエディタの設定にかかわらず LF で保存・チェックアウトする
+* text=auto eol=lf
+
+# バイナリは改行変換も差分表示もしない
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+*.zip   binary
