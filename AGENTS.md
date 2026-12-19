@@ -47,12 +47,6 @@
 ## パッケージ固有のコマンド実行
 
 
-## GitHub Actions のアクション固定（workflow lockfile）
-
-ワークフローが使うアクションは `.github/workflows/actions.lock` でコミットを固定している。`uses:` は SHA ではなく完全なタグ（`actions/checkout@v6.1.0` など）で書き、実行されるコミットは lockfile が決める。
-
-
-
 ## デプロイ
 
 - デプロイ先は検証用の AWS アカウント（sandbox）の1環境だけ。本番環境は作らない
