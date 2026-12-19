@@ -56,7 +56,6 @@
 ## Gitコミット規約
 
 - コミットメッセージに `Co-Authored-By` を含めない
-- Conventional Commits形式を使用: `type(scope): description`
 
 
 ## ドキュメント・ルールの保守
