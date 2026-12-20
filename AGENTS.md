@@ -23,6 +23,13 @@ pnpm db:migrate  # マイグレーションを流す（公式アダプタの mig
 pnpm lint       # Biome（lint とフォーマットの検査）。lint:fix で自動修正
 pnpm typecheck  # 全パッケージの型チェック
 pnpm test       # Vitest
+
+# AWS（apps/infra、CDK）。deploy・destroy・bootstrap は人が実行する。スクリプト名に cdk: を付けているのは、pnpm の組み込みコマンド（pnpm deploy）とぶつかるため
+pnpm --filter @spt/web build          # 先に画面をビルドする（CDK が apps/web/dist を S3 に置く）
+pnpm --filter @spt/infra cdk:synth       # CloudFormation のテンプレートを作るだけ（AWS には触らない）
+pnpm --filter @spt/infra cdk:diff        # 今の AWS との差分を見る（読み取り）
+pnpm --filter @spt/infra cdk:deploy      # デプロイ
+pnpm --filter @spt/infra cdk:destroy     # 後片付け
 ```
 
 ## ディレクトリ構成
