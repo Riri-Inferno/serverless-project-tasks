@@ -70,7 +70,12 @@ export class AppStack extends Stack {
       entry: path.join(repoRoot, 'apps/api/src/lambda.ts'),
       memorySize: 512,
       timeout: Duration.seconds(10),
-      environment: { DSQL_ENDPOINT: cluster.attrEndpoint, DSQL_USER: API_DB_USER },
+      environment: {
+        DSQL_ENDPOINT: cluster.attrEndpoint,
+        DSQL_USER: API_DB_USER,
+        // どのコミットが動いているか（GitHub Actions では GITHUB_SHA が入る）
+        APP_VERSION: process.env.GITHUB_SHA ?? 'local',
+      },
       logGroup: new logs.LogGroup(this, 'ApiLogs', {
         retention: logs.RetentionDays.ONE_WEEK,
         removalPolicy: RemovalPolicy.DESTROY,

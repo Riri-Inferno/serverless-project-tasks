@@ -14,6 +14,9 @@ importers:
       '@types/node':
         specifier: ^24.19.5
         version: 24.19.5
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
       typescript:
         specifier: 7.1.2
         version: 7.1.2
@@ -67,9 +70,6 @@ importers:
       aws-cdk:
         specifier: 2.1151.0
         version: 2.1151.0
-      esbuild:
-        specifier: 0.28.2
-        version: 0.28.2
 
   apps/web:
     dependencies:

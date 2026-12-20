@@ -1,0 +1,104 @@
+name: ci
+
+# PR のたびに確認する。check は AWS に入らない。diff だけが読み取り専用のロールで AWS を見る
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgres://admin:local@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+
+      - name: lint
+        run: pnpm lint
+      - name: 型チェック
+        run: pnpm typecheck
+
+      # 結合テストは dsql-emulator に対して流す（DSQL で通らない SQL もここで落ちる）
+      - name: DB（dsql-emulator）を起動
+        run: docker compose up -d --wait db
+      - name: マイグレーション
+        run: pnpm db:migrate
+      - name: テスト
+        run: pnpm test
+
+      - name: 画面のビルド
+        run: pnpm --filter @spt/web build
+      - name: cdk synth
+        run: pnpm --filter @spt/infra exec cdk synth --quiet
+
+  diff:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          # ロール名は CDK（GitHubOidcStack）で固定。Secrets にはアカウント ID だけを入れる（ログでも伏せ字になる）
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/serverless-project-tasks-github-diff
+          aws-region: ap-northeast-1
+
+      - name: 画面のビルド
+        run: pnpm --filter @spt/web build
+
+      # 変更セットは作らず、今のテンプレートと比べるだけ（読み取り専用のロールで済む）
+      - name: cdk diff
+        id: diff
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          pnpm --filter @spt/infra exec cdk diff --change-set=false --no-color 2>&1 | tee diff.txt
+
+      # 結果を PR に 1 つのコメントとして貼り、push のたびに上書きする
+      - name: PR にコメント
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const header = '<!-- cdk-diff -->';
+            let output;
+            try {
+              output = fs.readFileSync('diff.txt', 'utf8');
+            } catch (e) {
+              output = '(diff の出力がありません。Actions のログを見てください)';
+            }
+            // アカウント ID は公開リポジトリのコメントに出さない
+            output = output.replace(/\b\d{12}\b/g, '<account>');
+            if (output.length > 60000) {
+              output = output.substring(0, 60000) + '\n\n...（長いので省略。全文は Actions のログ）';
+            }
+            const outcome = '${{ steps.diff.outcome }}';
+            const icon = outcome === 'success' ? '✅' : '❌';
+            const body = `${header}\n### ${icon} CDK Diff — **${outcome}**\n\n<details><summary>diff の出力</summary>\n\n\`\`\`\n${output}\n\`\`\`\n\n</details>\n\n_workflow: \`ci.yml\` · run #${context.runNumber}_`;
+
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.rest.issues.listComments({ owner, repo, issue_number });
+            const existing = comments.data.find((c) => c.body && c.body.startsWith(header));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: diff の失敗を CI の失敗にする
+        if: steps.diff.outcome == 'failure'
+        run: exit 1

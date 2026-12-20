@@ -110,15 +110,41 @@ pnpm install
 
 ## AWS へのデプロイ
 
-<!-- TODO: CDK のコードができたら、実際のコマンドに合わせて書き直す -->
+AWS CDK でデプロイします。最初の準備だけ手元から行い、そのあとは GitHub Actions が自動でデプロイします（AWS への認証は OIDC）。
 
-AWS CDK でデプロイします。main ブランチへのマージで、GitHub Actions から自動でデプロイします（AWS への認証は OIDC）。
+- PR を出すと、lint・型チェック・テスト（dsql-emulator に対する結合テスト）と `cdk diff` が流れ、差分が PR にコメントされます
+- main にマージすると、同じ確認のあと `cdk deploy` が流れます
+
+### 最初の準備（手元から 1 回だけ）
 
 ```sh
-# 前提：AWS CLI v2 と AWS の認証情報
+# 前提：AWS CLI v2 と、デプロイ先のアカウントの認証情報（東京リージョン）
+cd apps/infra
 
-# 後片付け（元に戻せません）
+# 1. CDK のブートストラップ（アカウントとリージョンごとに 1 回）
+pnpm exec cdk bootstrap aws://<アカウント ID>/ap-northeast-1
+
+# 2. GitHub Actions 用の OIDC プロバイダとロールを作る
+pnpm exec cdk deploy ServerlessProjectTasks-GitHubOidc
 ```
+
+デプロイ先のアカウント ID を、GitHub のリポジトリの Secrets に `AWS_ACCOUNT_ID` として登録します（ロールの名前は固定なので、ワークフローの中で ARN を組み立てます）。フォークして使う場合は、`apps/infra/src/stacks/github-oidc-stack.ts` のリポジトリ名と ID を自分のものに書き換えてください。
+
+### 手元からデプロイする場合
+
+```sh
+pnpm --filter @spt/web build                          # 先に画面をビルドする
+pnpm --filter @spt/infra exec cdk deploy --all
+```
+
+### 後片付け（元に戻せません）
+
+```sh
+pnpm --filter @spt/web build
+pnpm --filter @spt/infra exec cdk destroy --all
+```
+
+ブートストラップで作られた `CDKToolkit` スタックは残ります。不要なら CloudFormation から削除し、S3 バケットも空にして削除してください。
 
 <p align="right">(<a href="#readme-top">トップへ戻る</a>)</p>
 
