@@ -72,6 +72,7 @@
   - [コードスニペット（React 版）](https://github.com/digital-go-jp/design-system-example-components-react)（ボタン、見出し、リンクなど）
 - [Hono](https://hono.dev/)（API）
 - [Drizzle ORM](https://orm.drizzle.team/)
+  - [Aurora DSQL adapter for Drizzle ORM](https://github.com/awslabs/aurora-dsql-orms/tree/main/node/drizzle)（マイグレーション、衝突時のリトライ）
 - [Amazon Aurora DSQL](https://aws.amazon.com/rds/aurora/dsql/)
   - [Aurora DSQL Connector for node-postgres](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_program-with-dsql-connector-for-node-postgres.html)（IAM 認証）
 - [AWS CDK](https://aws.amazon.com/cdk/)（デプロイ）

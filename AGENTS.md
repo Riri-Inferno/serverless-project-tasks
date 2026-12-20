@@ -17,6 +17,8 @@ pnpm start      # ローカル環境を起動（docker compose up -d --wait）�
 pnpm stop       # 停止（データはボリュームに残る）
 pnpm db:psql    # DB に psql で入る
 pnpm db:check   # DSQL で通る・通らない SQL を流して確かめる（docs/sql/dsql-compat-check.sql）
+pnpm db:generate # スキーマから SQL を生成し、dsql-lint で DSQL 向けに直す。終了コード 3 は「直したので警告を確認して」の意味
+pnpm db:migrate  # マイグレーションを流す（公式アダプタの migrate。1文ずつ別トランザクション）
 pnpm lint       # Biome（lint とフォーマットの検査）。lint:fix で自動修正
 pnpm typecheck  # 全パッケージの型チェック
 pnpm test       # Vitest

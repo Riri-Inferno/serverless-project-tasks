@@ -4,6 +4,8 @@ services:
   # Aurora DSQL の代わり。Postgres 16 の前に DSQL の制約を再現するプロキシが立つ（第三者製・MIT）。
   # https://github.com/Dreamescaper/dsql-emulator
   # 接続: user=admin dbname=postgres sslmode=require（パスワードは何でも通る）
+  # 未対応: sys.wait_for_job が成否（ブール値）を返さない（0.3.0 時点。本物の DSQL は返す）。
+  #   公式 Drizzle アダプタの migrate は、この値で ASYNC ジョブの成否を判断するので、そのままでは失敗する
   db:
     image: ghcr.io/dreamescaper/dsql-emulator:0.3.0
     ports:

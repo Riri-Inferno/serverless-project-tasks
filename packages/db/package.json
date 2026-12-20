@@ -1,0 +1,24 @@
+{
+  "name": "@spt/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:generate": "aurora-dsql-drizzle generate --out ./drizzle -- --config drizzle.config.ts",
+    "db:migrate": "node --env-file-if-exists=.env src/migrate.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@aws/aurora-dsql-drizzle": "0.2.0",
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

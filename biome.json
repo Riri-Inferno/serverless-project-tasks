@@ -29,6 +29,6 @@
     }
   },
   "files": {
-    "includes": ["**/*.{ts,tsx,js,mjs,cjs,json,jsonc,css}"]
+    "includes": ["**/*.{ts,tsx,js,mjs,cjs,json,jsonc,css}", "!**/drizzle/meta"]
   }
 }

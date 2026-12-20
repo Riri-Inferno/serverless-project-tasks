@@ -8,6 +8,8 @@
     "stop": "docker compose down",
     "db:psql": "docker compose exec db psql \"host=127.0.0.1 port=5432 user=admin dbname=postgres sslmode=require\"",
     "db:check": "docker compose exec -T db psql \"host=127.0.0.1 port=5432 user=admin dbname=postgres sslmode=require\" < docs/sql/dsql-compat-check.sql",
+    "db:generate": "pnpm --filter @spt/db db:generate",
+    "db:migrate": "pnpm --filter @spt/db db:migrate",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
