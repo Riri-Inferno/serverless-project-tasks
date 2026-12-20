@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "docker compose up --watch",
     "start": "docker compose up -d --wait",
     "stop": "docker compose down",
     "db:psql": "docker compose exec db psql \"host=127.0.0.1 port=5432 user=admin dbname=postgres sslmode=require\"",

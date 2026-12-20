@@ -3,6 +3,7 @@
 
 # 依存パッケージ
 node_modules/
+.pnpm-store/
 
 # ビルド成果物
 dist/

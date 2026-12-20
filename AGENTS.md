@@ -13,7 +13,8 @@
 ## 主要コマンド
 
 ```bash
-pnpm start      # ローカル環境を起動（docker compose up -d --wait）。いまは DB（dsql-emulator）だけ
+pnpm dev        # ローカル環境を起動（docker compose up --watch）。db → install → migrate → api。API は保存で再起動
+pnpm start      # 同じ構成を裏で起動（docker compose up -d --wait。保存しても再起動しない）
 pnpm stop       # 停止（データはボリュームに残る）
 pnpm db:psql    # DB に psql で入る
 pnpm db:check   # DSQL で通る・通らない SQL を流して確かめる（docs/sql/dsql-compat-check.sql）

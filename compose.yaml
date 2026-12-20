@@ -1,5 +1,23 @@
-# ローカルの開発環境。最終的には `docker compose up` 1回で db・migrate・api・web がそろう。
-# いまは db だけ。api・web は中身を作る手順で足す。
+# ローカルの開発環境。`docker compose up` 1回で db → install → migrate → api の順に起動する。
+# web は中身を作る手順で足す。
+
+# Node のサービスに共通の設定。リポジトリをマウントして、コンテナの中で pnpm を動かす
+x-node: &node
+  image: node:24-slim
+  working_dir: /app
+  environment:
+    DATABASE_URL: postgres://admin:local@db:5432/postgres
+    COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+    # pnpm のストアはボリュームに置く（指定しないとリポジトリ直下に .pnpm-store ができる）
+    pnpm_config_store_dir: /pnpm-store
+  volumes:
+    - .:/app
+    # node_modules は Mac 用と Linux 用でバイナリが違うので、コンテナ側は別に持つ
+    - node_modules:/app/node_modules
+    - api_node_modules:/app/apps/api/node_modules
+    - db_node_modules:/app/packages/db/node_modules
+    - pnpm_store:/pnpm-store
+
 services:
   # Aurora DSQL の代わり。Postgres 16 の前に DSQL の制約を再現するプロキシが立つ（第三者製・MIT）。
   # https://github.com/Dreamescaper/dsql-emulator
@@ -13,5 +31,42 @@ services:
     volumes:
       - db_data:/var/lib/postgresql/data
 
+  # コンテナ用の node_modules を入れて終了する
+  install:
+    <<: *node
+    command: sh -c 'corepack enable && pnpm install --frozen-lockfile'
+
+  # マイグレーションを流して終了する
+  migrate:
+    <<: *node
+    command: sh -c 'corepack enable && pnpm db:migrate'
+    depends_on:
+      db:
+        condition: service_healthy
+      install:
+        condition: service_completed_successfully
+
+  # API（Hono）。`docker compose up --watch`（pnpm dev）なら、ソースを保存すると自動で再起動する。
+  # Docker for Mac ではマウントしたファイルの変更通知がコンテナに届かず node --watch が効かないので、
+  # Compose 側で変更を見張る
+  api:
+    <<: *node
+    command: sh -c 'corepack enable && pnpm --filter @spt/api start'
+    ports:
+      - '3000:3000'
+    develop:
+      watch:
+        - action: restart
+          path: ./apps/api/src
+        - action: restart
+          path: ./packages/db/src
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
 volumes:
   db_data:
+  node_modules:
+  api_node_modules:
+  db_node_modules:
+  pnpm_store:

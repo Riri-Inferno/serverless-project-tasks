@@ -1,8 +1,10 @@
 {
   "compilerOptions": {
     "target": "ES2023",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    // Bundler にしておくと、CommonJS の公式アダプタと自分のコードが drizzle-orm の同じ型定義を見る
+    // （NodeNext だと CJS 用と ESM 用の 2 つの型定義が混ざり、テーブルの型が合わなくなる）
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "verbatimModuleSyntax": true,
