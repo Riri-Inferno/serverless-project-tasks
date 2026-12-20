@@ -47,6 +47,10 @@ jobs:
       - name: 画面のビルド
         run: pnpm --filter @spt/web build
       - name: cdk deploy
+        # 独自ドメイン。ドメイン名は Variables、証明書の ARN（アカウント ID を含む）は Secrets に入れる
+        env:
+          DOMAIN_NAME: ${{ vars.DOMAIN_NAME }}
+          CERTIFICATE_ARN: ${{ secrets.CERTIFICATE_ARN }}
         run: pnpm --filter @spt/infra exec cdk deploy --all --require-approval never --progress events --outputs-file "$RUNNER_TEMP/cdk-outputs.json"
 
       # デプロイ後の確認: 公開 URL の /api/health が、今回のコミットの SHA を返すか

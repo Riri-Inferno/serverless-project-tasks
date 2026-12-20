@@ -62,6 +62,10 @@ jobs:
       - name: cdk diff
         id: diff
         continue-on-error: true
+        # 独自ドメイン。ドメイン名は Variables、証明書の ARN（アカウント ID を含む）は Secrets に入れる
+        env:
+          DOMAIN_NAME: ${{ vars.DOMAIN_NAME }}
+          CERTIFICATE_ARN: ${{ secrets.CERTIFICATE_ARN }}
         run: |
           set -o pipefail
           pnpm --filter @spt/infra exec cdk diff --change-set=false --no-color 2>&1 | tee diff.txt

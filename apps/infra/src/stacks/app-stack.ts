@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import {
+  aws_certificatemanager as acm,
   aws_apigatewayv2 as apigw,
   aws_apigatewayv2_integrations as apigwIntegrations,
   CfnOutput,
@@ -142,7 +143,22 @@ export class AppStack extends Stack {
       autoDeleteObjects: true,
     });
 
+    // 独自ドメイン（任意）。DOMAIN_NAME と CERTIFICATE_ARN の両方があるときだけ付ける。
+    // 証明書は us-east-1 の ACM に手で作ったもの（CloudFront は us-east-1 の証明書しか使えない）。
+    // 証明書を付けると、CloudFront は SNI で HTTPS を返す（Security Hub の CloudFront.7・CloudFront.8）
+    const domainName = process.env.DOMAIN_NAME;
+    const certificateArn = process.env.CERTIFICATE_ARN;
+    const hasCustomDomain = Boolean(domainName && certificateArn);
+    const customDomain =
+      hasCustomDomain && domainName && certificateArn
+        ? {
+            domainNames: [domainName],
+            certificate: acm.Certificate.fromCertificateArn(this, 'Certificate', certificateArn),
+          }
+        : {};
+
     const distribution = new cloudfront.Distribution(this, 'Distribution', {
+      ...customDomain,
       defaultRootObject: 'index.html',
       defaultBehavior: {
         origin: origins.S3BucketOrigin.withOriginAccessControl(bucket),
@@ -173,6 +189,8 @@ export class AppStack extends Stack {
       distribution,
     });
 
-    new CfnOutput(this, 'Url', { value: `https://${distribution.distributionDomainName}` });
+    new CfnOutput(this, 'Url', {
+      value: `https://${hasCustomDomain ? domainName : distribution.distributionDomainName}`,
+    });
   }
 }
