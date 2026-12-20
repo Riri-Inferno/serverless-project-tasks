@@ -22,7 +22,7 @@ pnpm db:generate # スキーマから SQL を生成し、dsql-lint で DSQL 向�
 pnpm db:migrate  # マイグレーションを流す（公式アダプタの migrate。1文ずつ別トランザクション）
 pnpm lint       # Biome（lint とフォーマットの検査）。lint:fix で自動修正
 pnpm typecheck  # 全パッケージの型チェック
-pnpm test       # Vitest
+pnpm test       # Vitest（apps/api の結合テスト。DB を起動してマイグレーションを流してから）
 
 # AWS（apps/infra、CDK）。deploy・destroy・bootstrap は人が実行する。スクリプト名に cdk: を付けているのは、pnpm の組み込みコマンド（pnpm deploy）とぶつかるため
 pnpm --filter @spt/web build          # 先に画面をビルドする（CDK が apps/web/dist を S3 に置く）
@@ -64,6 +64,10 @@ pnpm --filter @spt/infra cdk:destroy     # 後片付け
 
 - デプロイ先は検証用の AWS アカウント（sandbox）の1環境だけ。本番環境は作らない
 - main ブランチへのマージで、GitHub Actions から自動デプロイする（OIDC で AWS に認証）
+  - `.github/workflows/ci.yml`: PR で lint・型チェック・結合テスト（dsql-emulator）・`cdk synth`、読み取り専用ロールで `cdk diff` を流して PR にコメントする
+  - `.github/workflows/deploy.yml`: main への push で同じ確認のあと `cdk deploy --all`
+  - CI のロールは `ServerlessProjectTasks-GitHubOidc` スタック（手元から 1 回だけデプロイ）。ARN は GitHub の Secrets（`AWS_DEPLOY_ROLE_ARN`・`AWS_DIFF_ROLE_ARN`）
+  - 使う Actions はコミットの SHA で固定する
 - CDK変更時は指示がない限りデプロイは実行しない
 
 ## Gitコミット規約

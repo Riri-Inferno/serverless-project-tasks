@@ -1,0 +1,49 @@
+name: deploy
+
+# main へのマージでデプロイする。デプロイの前に PR と同じ確認をもう一度流す
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# デプロイは同時に 1 つだけ。後から来たものは、前のものが終わるまで待つ
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      DATABASE_URL: postgres://admin:local@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+
+      - name: lint
+        run: pnpm lint
+      - name: 型チェック
+        run: pnpm typecheck
+      - name: DB（dsql-emulator）を起動
+        run: docker compose up -d --wait db
+      - name: マイグレーション
+        run: pnpm db:migrate
+      - name: テスト
+        run: pnpm test
+
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ap-northeast-1
+
+      # GITHUB_SHA（コミットの SHA）が画面と Lambda に焼き込まれる
+      - name: 画面のビルド
+        run: pnpm --filter @spt/web build
+      - name: cdk deploy
+        run: pnpm --filter @spt/infra exec cdk deploy --all --require-approval never --progress events

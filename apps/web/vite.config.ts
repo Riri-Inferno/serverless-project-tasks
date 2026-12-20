@@ -4,6 +4,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // どのコミットの画面かを埋め込む（GitHub Actions では GITHUB_SHA が入る）
+  define: { __APP_VERSION__: JSON.stringify(process.env.GITHUB_SHA?.slice(0, 7) ?? 'local') },
   server: {
     host: true,
     port: 5173,

@@ -57,7 +57,7 @@ export const createApp = (db: Db) =>
       console.error(err);
       return c.json({ message: 'サーバーでエラーが発生しました' }, 500);
     })
-    .get('/health', (c) => c.json({ ok: true }))
+    .get('/health', (c) => c.json({ ok: true, version: process.env.APP_VERSION ?? 'local' }))
 
     // ---- プロジェクト ----
 

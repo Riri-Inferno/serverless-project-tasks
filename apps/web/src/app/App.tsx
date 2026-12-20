@@ -25,6 +25,9 @@ export const App = () => {
           </p>
         )}
       </div>
+      <footer className="text-dns-14N-130 text-solid-gray-600">
+        バージョン: {__APP_VERSION__}
+      </footer>
     </div>
   );
 };
