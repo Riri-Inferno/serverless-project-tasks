@@ -47,4 +47,21 @@ jobs:
       - name: 画面のビルド
         run: pnpm --filter @spt/web build
       - name: cdk deploy
-        run: pnpm --filter @spt/infra exec cdk deploy --all --require-approval never --progress events
+        run: pnpm --filter @spt/infra exec cdk deploy --all --require-approval never --progress events --outputs-file "$RUNNER_TEMP/cdk-outputs.json"
+
+      # デプロイ後の確認: 公開 URL の /api/health が、今回のコミットの SHA を返すか
+      # （CloudFront → API Gateway → Lambda → DSQL まで通り、新しい Lambda が動いていることを確かめる）
+      - name: デプロイ後の確認
+        run: |
+          url=$(jq -r '."ServerlessProjectTasks-App".Url' "$RUNNER_TEMP/cdk-outputs.json")
+          for i in 1 2 3 4 5; do
+            version=$(curl -fsS "$url/api/health" | jq -r .version) || version=""
+            if [ "$version" = "$GITHUB_SHA" ]; then
+              echo "OK: $url/api/health が $version を返した"
+              exit 0
+            fi
+            echo "待機中（$i 回目）: version=$version"
+            sleep 10
+          done
+          echo "::error::$url/api/health が今回のコミット（$GITHUB_SHA）を返さない"
+          exit 1
