@@ -29,6 +29,15 @@
     }
   },
   "files": {
-    "includes": ["**/*.{ts,tsx,js,mjs,cjs,json,jsonc,css}", "!**/drizzle/meta"]
+    "includes": [
+      "**/*.{ts,tsx,js,mjs,cjs,json,jsonc,css}",
+      "!**/drizzle/meta",
+      "!**/components/dads"
+    ]
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
   }
 }

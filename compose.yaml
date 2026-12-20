@@ -1,21 +1,27 @@
-# ローカルの開発環境。`docker compose up` 1回で db → install → migrate → api の順に起動する。
-# web は中身を作る手順で足す。
+# ローカルの開発環境。`docker compose up` 1回で db → install → migrate → api・web の順に起動する。
+# 画面は http://localhost:5173 、API は http://localhost:3000/api
+
+# Node のサービスに共通の環境変数
+x-node-env: &node-env
+  DATABASE_URL: postgres://admin:local@db:5432/postgres
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+  # pnpm のストアはボリュームに置く（指定しないとリポジトリ直下に .pnpm-store ができる）
+  pnpm_config_store_dir: /pnpm-store
+  # 対話できないので、pnpm が確認を求めずに進むようにする
+  CI: 'true'
 
 # Node のサービスに共通の設定。リポジトリをマウントして、コンテナの中で pnpm を動かす
 x-node: &node
   image: node:24-slim
   working_dir: /app
-  environment:
-    DATABASE_URL: postgres://admin:local@db:5432/postgres
-    COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
-    # pnpm のストアはボリュームに置く（指定しないとリポジトリ直下に .pnpm-store ができる）
-    pnpm_config_store_dir: /pnpm-store
+  environment: *node-env
   volumes:
     - .:/app
     # node_modules は Mac 用と Linux 用でバイナリが違うので、コンテナ側は別に持つ
     - node_modules:/app/node_modules
     - api_node_modules:/app/apps/api/node_modules
     - db_node_modules:/app/packages/db/node_modules
+    - web_node_modules:/app/apps/web/node_modules
     - pnpm_store:/pnpm-store
 
 services:
@@ -64,9 +70,24 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  # 画面（Vite の開発サーバー）。/api は api に転送する。保存すると画面に即反映される
+  web:
+    <<: *node
+    command: sh -c 'corepack enable && pnpm --filter @spt/web dev'
+    environment:
+      <<: *node-env
+      API_URL: http://api:3000
+      VITE_USE_POLLING: '1'
+    ports:
+      - '5173:5173'
+    depends_on:
+      install:
+        condition: service_completed_successfully
+
 volumes:
   db_data:
   node_modules:
   api_node_modules:
   db_node_modules:
+  web_node_modules:
   pnpm_store:

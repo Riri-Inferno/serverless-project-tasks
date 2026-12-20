@@ -1,0 +1,7 @@
+@import "tailwindcss";
+/* デジタル庁デザインシステムのデザイントークン（色・文字・角丸など） */
+@import "@digital-go-jp/tailwind-theme-plugin/v4";
+
+body {
+  @apply bg-solid-gray-50 text-solid-gray-800 font-sans;
+}
