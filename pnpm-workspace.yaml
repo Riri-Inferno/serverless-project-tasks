@@ -1,6 +1,7 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+  - 'experiments'
 
 # drizzle-kit が使う esbuild は、インストール時にプラットフォーム別のバイナリを置く
 allowBuilds:
