@@ -64,7 +64,7 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          pnpm --filter @spt/infra exec cdk diff --all --change-set=false --no-color 2>&1 | tee diff.txt
+          pnpm --filter @spt/infra exec cdk diff --change-set=false --no-color 2>&1 | tee diff.txt
 
       # 結果を PR に 1 つのコメントとして貼り、push のたびに上書きする
       - name: PR にコメント
