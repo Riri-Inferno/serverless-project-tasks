@@ -24,6 +24,9 @@ pnpm lint       # Biome（lint とフォーマットの検査）。lint:fix で�
 pnpm typecheck  # 全パッケージの型チェック
 pnpm test       # Vitest（apps/api の結合テスト。DB を起動してマイグレーションを流してから）
 
+# ブログ2の実験（experiments/）。普通の PostgreSQL（compose の experiments プロファイル）・エミュレータ・本物の DSQL に同じ SQL を流す
+pnpm experiments --target pg,emulator,dsql [--only occ-update,...]   # 詳しくは experiments/README.md
+
 # AWS（apps/infra、CDK）。deploy・destroy・bootstrap は人が実行する。スクリプト名に cdk: を付けているのは、pnpm の組み込みコマンド（pnpm deploy）とぶつかるため
 pnpm --filter @spt/web build          # 先に画面をビルドする（CDK が apps/web/dist を S3 に置く）
 pnpm --filter @spt/infra cdk:synth       # CloudFormation のテンプレートを作るだけ（AWS には触らない）

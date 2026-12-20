@@ -114,6 +114,22 @@ importers:
         specifier: 8.4.4
         version: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)
 
+  experiments:
+    dependencies:
+      '@aws/aurora-dsql-node-postgres-connector':
+        specifier: 0.1.10
+        version: 0.1.10(pg-connection-string@2.14.1)(pg@8.23.1)
+      pg:
+        specifier: 8.23.1
+        version: 8.23.1
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.5
+        version: 24.19.5
+      '@types/pg':
+        specifier: 8.23.1
+        version: 8.23.1
+
   packages/db:
     dependencies:
       '@aws/aurora-dsql-drizzle':
