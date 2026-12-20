@@ -81,7 +81,7 @@ export class GitHubOidcStack extends Stack {
       }),
     );
 
-    // GitHub の Secrets に入れる値（アカウント ID を含むので公開リポジトリには書かない）
+    // 確認用。ワークフローはロール名（固定）とアカウント ID（GitHub の Secrets）から ARN を組み立てる
     new CfnOutput(this, 'DeployRoleArn', { value: deployRole.roleArn });
     new CfnOutput(this, 'DiffRoleArn', { value: diffRole.roleArn });
   }

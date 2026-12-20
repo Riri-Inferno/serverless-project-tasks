@@ -66,7 +66,7 @@ pnpm --filter @spt/infra cdk:destroy     # 後片付け
 - main ブランチへのマージで、GitHub Actions から自動デプロイする（OIDC で AWS に認証）
   - `.github/workflows/ci.yml`: PR で lint・型チェック・結合テスト（dsql-emulator）・`cdk synth`、読み取り専用ロールで `cdk diff` を流して PR にコメントする
   - `.github/workflows/deploy.yml`: main への push で同じ確認のあと `cdk deploy --all`
-  - CI のロールは `ServerlessProjectTasks-GitHubOidc` スタック（手元から 1 回だけデプロイ）。ARN は GitHub の Secrets（`AWS_DEPLOY_ROLE_ARN`・`AWS_DIFF_ROLE_ARN`）
+  - CI のロールは `ServerlessProjectTasks-GitHubOidc` スタック（手元から 1 回だけデプロイ）。ロール名は固定で、GitHub の Secrets にはアカウント ID（`AWS_ACCOUNT_ID`）だけを入れ、ワークフローの中で ARN を組み立てる
   - 使う Actions はコミットの SHA で固定する
 - CDK変更時は指示がない限りデプロイは実行しない
 

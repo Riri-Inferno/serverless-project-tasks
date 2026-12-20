@@ -128,7 +128,7 @@ pnpm exec cdk bootstrap aws://<アカウント ID>/ap-northeast-1
 pnpm exec cdk deploy ServerlessProjectTasks-GitHubOidc
 ```
 
-2 の出力の `DeployRoleArn` と `DiffRoleArn` を、GitHub のリポジトリの Secrets に `AWS_DEPLOY_ROLE_ARN` と `AWS_DIFF_ROLE_ARN` として登録します。フォークして使う場合は、`apps/infra/src/stacks/github-oidc-stack.ts` のリポジトリ名と ID を自分のものに書き換えてください。
+デプロイ先のアカウント ID を、GitHub のリポジトリの Secrets に `AWS_ACCOUNT_ID` として登録します（ロールの名前は固定なので、ワークフローの中で ARN を組み立てます）。フォークして使う場合は、`apps/infra/src/stacks/github-oidc-stack.ts` のリポジトリ名と ID を自分のものに書き換えてください。
 
 ### 手元からデプロイする場合
 

@@ -51,7 +51,8 @@ jobs:
 
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
-          role-to-assume: ${{ secrets.AWS_DIFF_ROLE_ARN }}
+          # ロール名は CDK（GitHubOidcStack）で固定。Secrets にはアカウント ID だけを入れる（ログでも伏せ字になる）
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/serverless-project-tasks-github-diff
           aws-region: ap-northeast-1
 
       - name: 画面のビルド
