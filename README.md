@@ -92,19 +92,47 @@
 
 ### インストールと起動
 
-<!-- TODO: アプリができたら、実際のコマンドに合わせて書き直す -->
-
 ```sh
 git clone https://github.com/Riri-Inferno/serverless-project-tasks.git
 cd serverless-project-tasks
 pnpm install
+pnpm dev
 ```
 
-ローカルでは、Aurora DSQL の代わりに [dsql-emulator](https://github.com/Dreamescaper/dsql-emulator) を Docker で動かします。普通の PostgreSQL では、DSQL で使えない SQL も通ってしまうためです。
+`pnpm dev`（中身は `docker compose up --watch`）で、次の順にコンテナが起動します。
+
+1. `db`: データベース（[dsql-emulator](https://github.com/Dreamescaper/dsql-emulator)）
+2. `install`: コンテナ用の依存パッケージを入れる
+3. `migrate`: マイグレーションを流す
+4. `api`・`web`: API（http://localhost:3000/api ）と画面（http://localhost:5173 ）
+
+画面を開けば使えます。API と画面のソースを保存すると、自動で反映されます。止めるときは Ctrl+C、データごと消すときは `docker compose down -v` です。
+
+ローカルでは、Aurora DSQL の代わりに dsql-emulator を Docker で動かします。普通の PostgreSQL では、DSQL で使えない SQL も通ってしまうためです。ただし、エミュレータは本物の DSQL と違うところがあります（`compose.yaml` のコメントと、ブログ記事を参照）。
+
+### よく使うコマンド
+
+```sh
+pnpm lint         # Biome（lint とフォーマットの検査）。pnpm lint:fix で自動修正
+pnpm typecheck    # 型チェック
+pnpm test         # API の結合テスト（pnpm dev か pnpm start で DB を起動しておく）
+pnpm db:generate  # スキーマ（packages/db/src/schema.ts）からマイグレーションの SQL を作る
+pnpm db:migrate   # マイグレーションを流す
+pnpm db:psql      # DB に psql で入る
+```
 
 ### 環境変数
 
-<!-- TODO: アプリができたら書く -->
+`pnpm dev` で動かすときは、`compose.yaml` で設定済みなので何もしなくて大丈夫です。
+
+| 変数 | 使う場所 | 内容 |
+| --- | --- | --- |
+| `DATABASE_URL` | ローカル（API・マイグレーション・テスト） | エミュレータへの接続文字列。あれば、ローカルのエミュレータにつなぐ |
+| `DSQL_ENDPOINT` | AWS（Lambda）。CDK が設定する | Aurora DSQL のエンドポイント。`DATABASE_URL` がないとき、こちらに IAM 認証でつなぐ |
+| `DSQL_USER` | AWS（Lambda）。CDK が設定する | DB ユーザー。API は `api`（読み書きだけ）、マイグレーションは `admin` |
+| `APP_VERSION` | AWS（Lambda）。CDK が設定する | コミットの SHA（`/api/health` で返す） |
+
+コンテナを使わずに Mac で直接 `pnpm --filter @spt/api dev` などを動かすときは、`apps/api/.env.example` と `packages/db/.env.example` を `.env` にコピーしてください。
 
 <p align="right">(<a href="#readme-top">トップへ戻る</a>)</p>
 
@@ -150,15 +178,19 @@ pnpm --filter @spt/infra exec cdk destroy --all
 
 ## ディレクトリ構成
 
-<!-- TODO: アプリができたら、実際の構成に合わせて書き直す -->
-
 ```
 apps/
-├── api/        # API（Hono。Lambda で動かす）
-├── web/        # 画面（React）
-└── infra/      # AWS のリソース（CDK）
+├── api/          # API（Hono）。ローカルは Node のサーバー、AWS は Lambda で動かす
+├── web/          # 画面（React・TanStack Query・Tailwind CSS）
+│   └── src/components/dads/  # デジタル庁デザインシステムのコードスニペット（コピー）
+└── infra/        # AWS のリソース（CDK）。DB・アプリ・GitHub Actions 用のロールの 3 スタック
 packages/
-└── db/         # データベースのスキーマ、接続、マイグレーション
+└── db/           # データベースのスキーマ、接続、マイグレーション（drizzle/）
+experiments/      # ブログ記事用の実験（普通の PostgreSQL と Aurora DSQL の比較）
+.github/workflows/
+├── ci.yml        # PR: lint・型チェック・テスト・cdk diff
+└── deploy.yml    # main への push: cdk deploy とデプロイ後の確認
+compose.yaml      # ローカルの開発環境
 ```
 
 <p align="right">(<a href="#readme-top">トップへ戻る</a>)</p>
