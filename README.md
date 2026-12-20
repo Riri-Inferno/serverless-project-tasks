@@ -76,6 +76,8 @@
   - [Aurora DSQL Connector for node-postgres](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_program-with-dsql-connector-for-node-postgres.html)（IAM 認証）
 - [AWS CDK](https://aws.amazon.com/cdk/)（デプロイ）
 - [pnpm](https://pnpm.io/)（ワークスペース）
+- [Biome](https://biomejs.dev/)（lint・フォーマット）/ [Vitest](https://vitest.dev/)（テスト）
+- [dsql-emulator](https://github.com/Dreamescaper/dsql-emulator)（ローカルの DB。Docker Compose で起動）
 
 <p align="right">(<a href="#readme-top">トップへ戻る</a>)</p>
 
@@ -145,6 +147,7 @@ packages/
 
 - このリポジトリのコード：MIT License（[LICENSE](LICENSE)）
 - `apps/web/src/components/dads/` 以下：[デジタル庁デザインシステム コードスニペット（React 版）](https://github.com/digital-go-jp/design-system-example-components-react)をコピーしたものです。MIT License
+- ローカルの DB に使う [dsql-emulator](https://github.com/Dreamescaper/dsql-emulator) は第三者製のコンテナイメージで、このリポジトリには含めていません（MIT License）
 
 <p align="right">(<a href="#readme-top">トップへ戻る</a>)</p>
 

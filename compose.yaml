@@ -1,0 +1,15 @@
+# ローカルの開発環境。最終的には `docker compose up` 1回で db・migrate・api・web がそろう。
+# いまは db だけ。api・web は中身を作る手順で足す。
+services:
+  # Aurora DSQL の代わり。Postgres 16 の前に DSQL の制約を再現するプロキシが立つ（第三者製・MIT）。
+  # https://github.com/Dreamescaper/dsql-emulator
+  # 接続: user=admin dbname=postgres sslmode=require（パスワードは何でも通る）
+  db:
+    image: ghcr.io/dreamescaper/dsql-emulator:0.3.0
+    ports:
+      - '5432:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:

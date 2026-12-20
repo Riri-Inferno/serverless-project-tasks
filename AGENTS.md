@@ -13,10 +13,13 @@
 ## 主要コマンド
 
 ```bash
-# 開発サーバー起動など
-
-
-
+pnpm start      # ローカル環境を起動（docker compose up -d --wait）。いまは DB（dsql-emulator）だけ
+pnpm stop       # 停止（データはボリュームに残る）
+pnpm db:psql    # DB に psql で入る
+pnpm db:check   # DSQL で通る・通らない SQL を流して確かめる（docs/sql/dsql-compat-check.sql）
+pnpm lint       # Biome（lint とフォーマットの検査）。lint:fix で自動修正
+pnpm typecheck  # 全パッケージの型チェック
+pnpm test       # Vitest
 ```
 
 ## ディレクトリ構成
