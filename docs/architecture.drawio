@@ -1,0 +1,83 @@
+<mxfile host="65bd71144e">
+    <diagram id="baieilaGsNR8W58cdHJM" name="ページ-1">
+        <mxGraphModel dx="904" dy="651" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-52" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;align=left;verticalAlign=top;" value="今回作ったサーバレスアーキテクチャ" vertex="1">
+                    <mxGeometry height="405" width="560" x="10" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-14" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" value="ap-northeast-1" vertex="1">
+                    <mxGeometry height="360" width="340" x="220" y="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-13" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;container=0;fontSize=8;" value="User" vertex="1">
+                    <mxGeometry height="60" width="30" x="30" y="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-15" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=8;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;labelPerimeter=1;container=0;" value="CloudFront" vertex="1">
+                    <mxGeometry height="40" width="40" x="120" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-16" edge="1" parent="1" source="eK4r2G8lwDoV7l6yblaw-13" style="edgeStyle=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="eK4r2G8lwDoV7l6yblaw-15">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-18" edge="1" parent="1" source="eK4r2G8lwDoV7l6yblaw-15" style="edgeStyle=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=8;" target="eK4r2G8lwDoV7l6yblaw-17">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="140" y="230"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-19" connectable="0" parent="eK4r2G8lwDoV7l6yblaw-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;container=0;fontSize=8;" value="/* (OAC)" vertex="1">
+                    <mxGeometry relative="1" x="0.1863" y="1" as="geometry">
+                        <mxPoint x="-15" y="-9" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-21" edge="1" parent="1" source="eK4r2G8lwDoV7l6yblaw-15" style="edgeStyle=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=8;" target="eK4r2G8lwDoV7l6yblaw-20">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-22" connectable="0" parent="eK4r2G8lwDoV7l6yblaw-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;container=0;fontSize=8;" value="/api/*" vertex="1">
+                    <mxGeometry relative="1" x="-0.433" y="-1" as="geometry">
+                        <mxPoint x="12" y="-11" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-17" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=8;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;labelPerimeter=1;container=0;" value="S3" vertex="1">
+                    <mxGeometry height="40" width="40" x="260" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-24" edge="1" parent="1" source="eK4r2G8lwDoV7l6yblaw-20" style="edgeStyle=none;html=1;" target="eK4r2G8lwDoV7l6yblaw-23">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-20" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=8;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;labelPerimeter=1;container=0;" value="APIGW&lt;div&gt;(HTTP API)&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="40" width="40" x="260" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-28" edge="1" parent="1" source="eK4r2G8lwDoV7l6yblaw-23" style="edgeStyle=none;html=1;fontSize=8;" target="eK4r2G8lwDoV7l6yblaw-27">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-29" connectable="0" parent="eK4r2G8lwDoV7l6yblaw-28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;container=0;fontSize=8;" value="IAM認証" vertex="1">
+                    <mxGeometry relative="1" x="-0.2228" y="-1" as="geometry">
+                        <mxPoint x="3" y="-11" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-23" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=8;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;labelPerimeter=1;container=0;" value="Lambda&lt;div&gt;API(Hono)&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="40" width="40" x="370" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-27" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=8;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.aurora;labelPerimeter=1;container=0;" value="Aurora DSQL&lt;div&gt;cluster&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="40" width="40" x="480" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-30" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=8;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;labelPerimeter=1;container=0;" value="Lambda&lt;div&gt;Migration&lt;/div&gt;&lt;div&gt;デプロイ時のみ実行&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="40" width="40" x="370" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-32" edge="1" parent="1" source="eK4r2G8lwDoV7l6yblaw-30" style="edgeStyle=none;html=1;dashed=1;fontSize=8;" target="eK4r2G8lwDoV7l6yblaw-27">
+                    <mxGeometry relative="1" x="0.2687" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="500" y="440"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="eK4r2G8lwDoV7l6yblaw-34" connectable="0" parent="eK4r2G8lwDoV7l6yblaw-32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;container=0;fontSize=8;" value="admin(IAM認証)で接続" vertex="1">
+                    <mxGeometry relative="1" x="-0.2852" y="-1" as="geometry">
+                        <mxPoint x="22" y="9" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

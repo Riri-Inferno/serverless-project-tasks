@@ -49,14 +49,13 @@
 
 ## 構成
 
-```
-ブラウザ ─→ CloudFront ─┬─ /*     → S3（画面）
-                        └─ /api/* → API Gateway → Lambda（API）→ Aurora DSQL
-```
+![構成図](docs/architecture.png)
+
+<!-- 元の図は docs/architecture.drawio（draw.io で開ける） -->
 
 - 画面は S3 に置いた静的なファイル（SPA）で、CloudFront から配信します
 - API は Lambda で動かし、API Gateway を通して CloudFront から呼び出します
-- データベースは Aurora DSQL です。PostgreSQL 互換ですが、外部キーなど一部の機能が使えないため、テーブル同士の整合性はアプリ側で守っています
+- データベースは Aurora DSQL です。API の Lambda と、デプロイのときだけ動くマイグレーション用の Lambda が、IAM 認証でつなぎます
 - AWS のリソースはすべて AWS CDK で作ります
 
 <p align="right">(<a href="#readme-top">トップへ戻る</a>)</p>
