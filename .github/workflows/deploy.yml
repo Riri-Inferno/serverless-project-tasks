@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   deploy:
+    # AWS の環境を消したので、Variables の AWS_ENABLED が true のときだけ動かす（README の「AWS へのデプロイ」）
+    if: vars.AWS_ENABLED == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read

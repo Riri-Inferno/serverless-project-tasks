@@ -8,13 +8,12 @@
   <p align="center">
     プロジェクトとタスクを管理するだけの、CloudFront・Lambda・Aurora DSQL のデモ用 Web アプリ
     <br />
-    <!-- ブログ記事を公開したら、下の行のコメントを外してリンク先を入れる -->
-    <!-- <a href="https://dev.classmethod.jp/articles/XXXX/"><strong>ブログ記事を読む »</strong></a> -->
+    <a href="https://dev.classmethod.jp/articles/serverless-webapp-aurora-dsql-lambda-cdk/"><strong>ブログ記事を読む »</strong></a>
   </p>
 </div>
 
 > [!NOTE]
-> このリポジトリは DevelopersIO のブログ記事の**付属品**です。記事の検証のために作ったもので、継続的なメンテナンスは予定していません。デプロイ先の環境は、検証のあとに削除します。
+> このリポジトリは DevelopersIO のブログ記事の**付属品**です。記事の検証のために作ったもので、継続的なメンテナンスは予定していません。デプロイ先の環境は、検証のあと 2026-12-23 に削除しました。
 
 <details>
   <summary>目次</summary>
@@ -141,6 +140,10 @@ AWS CDK でデプロイします。最初の準備だけ手元から行い、そ
 - PR を出すと、lint・型チェック・テスト（dsql-emulator に対する結合テスト）と `cdk diff` が流れ、差分が PR にコメントされます
 - main にマージすると、同じ確認のあと `cdk deploy` が流れます
 
+> [!IMPORTANT]
+> 2026-12-23 に AWS の環境を削除しました。AWS を使うジョブ（PR の `cdk diff` と、main への push の `cdk deploy`）は、リポジトリの Variables の `AWS_ENABLED` が `true` のときだけ動きます。今は設定していないので、どちらもスキップされます（スキップされたジョブは、必須チェックとしては通った扱いになるので、PR はマージできます）。
+> もう一度デプロイするときは、下の「最初の準備」をやり直してから、Variables に `AWS_ENABLED` = `true` を登録してください。
+
 ![CI/CD の流れ](docs/cicd.png)
 
 <!-- 元の図は docs/cicd.drawio（draw.io で開ける） -->
@@ -158,7 +161,7 @@ pnpm exec cdk bootstrap aws://<アカウント ID>/ap-northeast-1
 pnpm exec cdk deploy ServerlessProjectTasks-GitHubOidc
 ```
 
-デプロイ先のアカウント ID を、GitHub のリポジトリの Secrets に `AWS_ACCOUNT_ID` として登録します（ロールの名前は固定なので、ワークフローの中で ARN を組み立てます）。フォークして使う場合は、`apps/infra/src/stacks/github-oidc-stack.ts` のリポジトリ名と ID を自分のものに書き換えてください。
+デプロイ先のアカウント ID を、GitHub のリポジトリの Secrets に `AWS_ACCOUNT_ID` として登録します（ロールの名前は固定なので、ワークフローの中で ARN を組み立てます）。あわせて、Variables に `AWS_ENABLED` = `true` を登録します（AWS を使うジョブはこの変数があるときだけ動きます）。フォークして使う場合は、`apps/infra/src/stacks/github-oidc-stack.ts` のリポジトリ名と ID を自分のものに書き換えてください。
 
 ### 手元からデプロイする場合
 
@@ -169,12 +172,14 @@ pnpm --filter @spt/infra exec cdk deploy --all
 
 ### 後片付け（元に戻せません）
 
+GitHub Actions の `destroy` ワークフロー（手動実行。main を選んで実行）で、アプリと DB のスタックを消せます。手元から消す場合は次のとおりです。
+
 ```sh
 pnpm --filter @spt/web build
-pnpm --filter @spt/infra exec cdk destroy --all
+pnpm --filter @spt/infra exec cdk destroy ServerlessProjectTasks-App ServerlessProjectTasks-Db
 ```
 
-ブートストラップで作られた `CDKToolkit` スタックは残ります。不要なら CloudFormation から削除し、S3 バケットも空にして削除してください。
+GitHub Actions 用のロール（`ServerlessProjectTasks-GitHubOidc`）は、ワークフロー自身が使っているので手元から消します。ブートストラップで作られた `CDKToolkit` スタックは `cdk destroy` では消えません。不要なら CloudFormation から削除し、残る S3 バケット（バージョニングが有効）もバージョンごと空にして削除してください。消したあとは、Variables の `AWS_ENABLED` を削除します。
 
 <p align="right">(<a href="#readme-top">トップへ戻る</a>)</p>
 
@@ -215,9 +220,7 @@ compose.yaml      # ローカルの開発環境
 
 ## ブログ記事
 
-<!-- 公開したらリンクを入れる -->
-
-- （公開後に追加）サーバーレス構成の Web ページを作ってみた
+- [VPC不要。Aurora DSQLとLambdaを使ったサーバーレスWebアプリをCDKでデプロイしてみた](https://dev.classmethod.jp/articles/serverless-webapp-aurora-dsql-lambda-cdk/)
 - （公開後に追加）普通の SQL と Aurora DSQL の違い
 
 <p align="right">(<a href="#readme-top">トップへ戻る</a>)</p>
