@@ -72,6 +72,7 @@ pnpm --filter @spt/infra cdk:destroy     # 後片付け
   - `.github/workflows/destroy.yml`: 手動実行だけ。App と Db のスタックを `cdk destroy` する（GitHubOidc スタックとブートストラップは手元から消す）
   - CI のロールは `ServerlessProjectTasks-GitHubOidc` スタック（手元から 1 回だけデプロイ）。ロール名は固定で、GitHub の Secrets にはアカウント ID（`AWS_ACCOUNT_ID`）だけを入れ、ワークフローの中で ARN を組み立てる
   - 使う Actions はコミットの SHA で固定する
+  - 2026-12-23 に AWS の環境を削除した。`ci.yml` の diff ジョブと `deploy.yml` は、Variables の `AWS_ENABLED` が `true` のときだけ動く（今は未設定なのでスキップ）
 - CDK変更時は指示がない限りデプロイは実行しない
 
 ## Gitコミット規約
