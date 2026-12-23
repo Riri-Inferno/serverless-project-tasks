@@ -191,7 +191,8 @@ packages/
 experiments/      # ブログ記事用の実験（普通の PostgreSQL と Aurora DSQL の比較）
 .github/workflows/
 ├── ci.yml        # PR: lint・型チェック・テスト・cdk diff
-└── deploy.yml    # main への push: cdk deploy とデプロイ後の確認
+├── deploy.yml    # main への push: cdk deploy とデプロイ後の確認
+└── destroy.yml   # 手動実行: アプリと DB のスタックを cdk destroy
 compose.yaml      # ローカルの開発環境
 ```
 
