@@ -34,8 +34,7 @@
 
 ## このアプリについて
 
-<!-- スクリーンショットを docs/screenshot.png に置いたら、下の行のコメントを外す -->
-<!-- ![スクリーンショット](docs/screenshot.png) -->
+![スクリーンショット](docs/screenshot.png)
 
 サーバーを持たない構成（CloudFront と Lambda）で、データベースに Amazon Aurora DSQL を使った CRUD アプリを試すために作った、タスク管理のページです。
 
@@ -141,6 +140,10 @@ AWS CDK でデプロイします。最初の準備だけ手元から行い、そ
 
 - PR を出すと、lint・型チェック・テスト（dsql-emulator に対する結合テスト）と `cdk diff` が流れ、差分が PR にコメントされます
 - main にマージすると、同じ確認のあと `cdk deploy` が流れます
+
+![CI/CD の流れ](docs/cicd.png)
+
+<!-- 元の図は docs/cicd.drawio（draw.io で開ける） -->
 
 ### 最初の準備（手元から 1 回だけ）
 
