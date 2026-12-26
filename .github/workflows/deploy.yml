@@ -56,7 +56,7 @@ jobs:
         run: pnpm --filter @spt/infra exec cdk deploy --all --require-approval never --progress events --outputs-file "$RUNNER_TEMP/cdk-outputs.json"
 
       # デプロイ後の確認: 公開 URL の /api/health が、今回のコミットの SHA を返すか
-      # （CloudFront → API Gateway → Lambda → DSQL まで通り、新しい Lambda が動いていることを確かめる）
+      # （CloudFront → API Gateway → Lambda まで通り、新しい Lambda が動いていることを確かめる）
       - name: デプロイ後の確認
         run: |
           url=$(jq -r '."ServerlessProjectTasks-App".Url' "$RUNNER_TEMP/cdk-outputs.json")

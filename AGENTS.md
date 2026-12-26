@@ -65,7 +65,7 @@ pnpm --filter @spt/infra cdk:destroy     # 後片付け
 
 ## デプロイ
 
-- デプロイ先は検証用の AWS アカウント（sandbox）の1環境だけ。本番環境は作らない
+- デプロイ先は検証用の AWS アカウントの1環境だけ。本番環境は作らない
 - main ブランチへのマージで、GitHub Actions から自動デプロイする（OIDC で AWS に認証）
   - `.github/workflows/ci.yml`: PR で lint・型チェック・結合テスト（dsql-emulator）・`cdk synth`、読み取り専用ロールで `cdk diff` を流して PR にコメントする
   - `.github/workflows/deploy.yml`: main への push で同じ確認のあと `cdk deploy --all`
