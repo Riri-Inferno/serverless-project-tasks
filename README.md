@@ -221,7 +221,7 @@ compose.yaml      # ローカルの開発環境
 ## ブログ記事
 
 - [VPC不要。Aurora DSQLとLambdaを使ったサーバーレスWebアプリをCDKでデプロイしてみた](https://dev.classmethod.jp/articles/serverless-webapp-aurora-dsql-lambda-cdk/)
-- （公開後に追加）普通の SQL と Aurora DSQL の違い
+- [Aurora DSQLは普通のPostgreSQLと何が違う？同じSQLを流して比べてみた](https://dev.classmethod.jp/articles/aurora-dsql-vs-postgresql/)（`experiments/` の実験の解説）
 
 <p align="right">(<a href="#readme-top">トップへ戻る</a>)</p>
 

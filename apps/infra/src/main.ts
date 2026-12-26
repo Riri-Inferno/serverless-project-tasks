@@ -3,7 +3,7 @@ import { AppStack } from './stacks/app-stack.ts';
 import { DbStack } from './stacks/db-stack.ts';
 import { GitHubOidcStack } from './stacks/github-oidc-stack.ts';
 
-// デプロイ先は検証用の sandbox アカウントの東京リージョンだけ。アカウントは実行時の認証情報から決まる
+// デプロイ先は検証用のアカウントの東京リージョンだけ。アカウントは実行時の認証情報から決まる
 const app = new App();
 const env = { account: process.env.CDK_DEFAULT_ACCOUNT, region: 'ap-northeast-1' };
 
